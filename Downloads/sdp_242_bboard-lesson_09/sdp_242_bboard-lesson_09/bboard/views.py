@@ -12,7 +12,22 @@ from django.views.generic.base import TemplateView
 
 from bboard.forms import BbForm
 from bboard.models import Bb, Rubric
+from django.contrib.auth.decorators import login_required
+from django.shortcuts import render
 
+
+@login_required
+def profile(request):
+    user = request.user
+
+    print('===== AUTH DATA =====')
+    print('Username:', user.username)
+    print('Email:', user.email)
+    print('Is superuser:', user.is_superuser)
+    print('Groups:', [g.name for g in user.groups.all()])
+    print('=====================')
+
+    return render(request, 'bboard/profile.html')
 
 def index(request):
     if request.user.is_authenticated:

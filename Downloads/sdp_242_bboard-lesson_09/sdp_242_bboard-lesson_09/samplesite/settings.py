@@ -39,8 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-
-    'bboard',
+     'bboard',
     'testapp',
 ]
 
@@ -84,6 +83,10 @@ DATABASES = {
     }
 }
 
+
+
+LOGIN_REDIRECT_URL = '/admin/' 
+LOGOUT_REDIRECT_URL = '/'   
 
 # Password validation
 # https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators
