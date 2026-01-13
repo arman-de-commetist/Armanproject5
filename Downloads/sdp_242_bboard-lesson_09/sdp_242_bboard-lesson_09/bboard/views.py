@@ -1,3 +1,4 @@
+from django.contrib.auth import get_user
 from django.core.paginator import Paginator
 from django.http import HttpResponseRedirect
 from django.shortcuts import render, get_object_or_404, get_list_or_404
@@ -14,6 +15,19 @@ from bboard.models import Bb, Rubric
 
 
 def index(request):
+    if request.user.is_authenticated:
+        pass
+
+
+    current_user = get_user(request)
+    if current_user.is_authenticated:
+        pass
+
+
+    
+
+
+
     bbs = Bb.objects.all()
     rubrics = Rubric.objects.all()
     context = {'bbs': bbs, 'rubrics': rubrics}
@@ -63,6 +77,25 @@ def by_rubric(request, rubric_id):
 #         context = {'form': form, 'rubrics': Rubric.objects.all()}
 #         return render(request, 'create.html', context)
 #
+
+def edit(request, pk):
+    bb=Bb.objects.get(pk=pk)
+    if request.method == 'POST':
+        bbf = bbForm(request.POST, instance=bb)
+        if bbf.is_valid():
+            if bbf.has_changed():
+                bbf.save()
+            return HttpResponseRedirect(reverse ('bboard:by_rubric',
+                                                  kwargs={'rubric_id': bbf.cleaned_data['rubric'].pk}))
+        else:
+            context = {'form': bbf}
+            return render(request, 'bboard/bb_form.html', context)
+        
+    else:
+        bbf = BbForm(instance=bb)
+        context = {'form': bbf}
+        return render(request, 'bboard/bb_form.html', context)
+
 #     def post(self, request, *args, **kwargs):
 #         form = BbForm(request.POST)
 #         if form.is_valid():

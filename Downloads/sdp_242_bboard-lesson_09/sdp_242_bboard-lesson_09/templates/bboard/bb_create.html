@@ -5,10 +5,38 @@
 {% block content %}
 
     <h1>Добавление объявления</h1>
+    
+    {% if from.is_multipart %}
+        <form method='POST' enctype="multipart/form-data">
+    {% else %}
+        <form method='POST'>
+    {% endif %}
+        {% for hidden in form.hidden_fields %}
+            {{ hidden}}
+        {% endfor %}
 
-    <form method="post">
+        {% if form.non_fiald_errors %}
+            <ul>
+                {% for error on form.non_fiald_errors %}
+                <li><em>{{ error|escape }}</em></li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+
+            {% for field in form.visible_fieds %}
+            {% if field.errors %}
+            <ul>
+                {% for error in field.errors %}
+                <li><em>{{ error|escape }}</em></li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+            <p>{{ field.label_tag }}<br>{{ field }}<br>{{ field_text }}</p>
+            {% endfor %}
         {% csrf_token %}
         {{ form.as_p }}
+        {# { form.as_p } #}
+        
         {# <input type="submit" value="Добавить"> #}
         <button type="submit">Добавить</button>
     </form>
